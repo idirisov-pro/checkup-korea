@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чекап в Корее — МЦ Сунчонхян</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B2545;
+    --teal: #1D8B70;
+    --teal-light: #E8F6F2;
+    --teal-mid: #3AA88A;
+    --gold: #C9933A;
+    --gold-light: #FDF5E8;
+    --slate: #4A5568;
+    --slate-light: #F7F9FC;
+    --border: #E2E8F0;
+    --white: #ffffff;
+    --text-main: #1A202C;
+    --text-sub: #64748B;
+  }
+  body { font-family: 'Noto Sans', sans-serif; background: var(--white); color: var(--text-main); font-size: 15px; line-height: 1.7; }
+  .hero { background: var(--navy); color: var(--white); padding: 56px 40px 48px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; border-radius: 50%; border: 60px solid rgba(255,255,255,0.04); }
+  .hero::after { content: ''; position: absolute; bottom: -80px; left: 30px; width: 200px; height: 200px; border-radius: 50%; border: 40px solid rgba(29,139,112,0.15); }
+  .badge { display: inline-block; background: rgba(29,139,112,0.25); color: #5ECFB1; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 20px; border: 1px solid rgba(29,139,112,0.3); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 700; line-height: 1.15; margin-bottom: 14px; position: relative; }
+  .hero h1 span { color: #5ECFB1; }
+  .hero-sub { font-size: 16px; color: rgba(255,255,255,0.65); font-weight: 300; max-width: 520px; margin-bottom: 32px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 520px; }
+  .hero-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 16px; }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #5ECFB1; display: block; }
+  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.55); font-weight: 400; text-transform: uppercase; letter-spacing: 0.5px; }
+  .section { padding: 48px 40px; }
+  .section:nth-child(even) { background: var(--slate-light); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .section-lead { font-size: 14px; color: var(--text-sub); margin-bottom: 32px; font-weight: 400; }
+  .divider { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 12px; }
+  .base-package { background: var(--navy); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .pkg-left { padding: 32px; color: var(--white); }
+  .pkg-left h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .pkg-left p { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 24px; line-height: 1.6; }
+  .price-block { margin-top: auto; }
+  .price-lbl { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+  .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+  .price-main { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: #5ECFB1; }
+  .price-cur { font-size: 14px; color: rgba(255,255,255,0.6); }
+  .price-note { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .gender-badges { display: flex; gap: 8px; margin-top: 20px; }
+  .gbadge { padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .gbadge.f { background: rgba(212,83,126,0.2); color: #F093B0; border: 1px solid rgba(212,83,126,0.3); }
+  .gbadge.m { background: rgba(55,138,221,0.2); color: #85C4F0; border: 1px solid rgba(55,138,221,0.3); }
+  .visa-banner { background: rgba(201,147,58,0.15); border: 1px solid rgba(201,147,58,0.35); border-radius: 10px; padding: 14px 18px; margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+  .visa-banner .visa-icon { font-size: 22px; }
+  .visa-banner .visa-text { font-size: 13px; color: #F5D093; }
+  .visa-banner .visa-text strong { color: #FFD88A; font-size: 15px; }
+  .pkg-right { background: rgba(255,255,255,0.06); padding: 32px; border-left: 1px solid rgba(255,255,255,0.08); }
+  .pkg-right h4 { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; font-weight: 500; }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.4; }
+  .check-icon { width: 18px; height: 18px; min-width: 18px; border-radius: 50%; background: rgba(29,139,112,0.3); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check-icon svg { width: 10px; height: 10px; stroke: #5ECFB1; fill: none; stroke-width: 2.5; }
+  .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .prog-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: border-color 0.2s; }
+  .prog-card:hover { border-color: var(--teal-mid); }
+  .prog-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 20px; }
+  .prog-card h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .prog-card .prog-desc { font-size: 12px; color: var(--text-sub); line-height: 1.55; margin-bottom: 14px; }
+  .prog-price { display: flex; align-items: baseline; gap: 4px; }
+  .prog-price .from { font-size: 11px; color: var(--text-sub); }
+  .prog-price .amount { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--navy); }
+  .prog-price .curr { font-size: 11px; color: var(--text-sub); }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .opt-row { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .opt-name { font-size: 13px; color: var(--text-main); font-weight: 500; }
+  .opt-price-tag { font-size: 12px; font-weight: 600; color: var(--teal); white-space: nowrap; background: var(--teal-light); padding: 3px 10px; border-radius: 20px; }
+  .logistics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .logistic-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .logistic-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border); }
+  .logistic-header .log-tag { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--teal); margin-bottom: 4px; }
+  .logistic-header h4 { font-size: 17px; font-weight: 600; color: var(--navy); }
+  .logistic-body { padding: 16px 22px; }
+  .log-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+  .log-item:last-child { border-bottom: none; }
+  .log-item-left .log-name { font-size: 13px; font-weight: 500; color: var(--text-main); }
+  .log-item-left .log-detail { font-size: 11px; color: var(--text-sub); }
+  .log-item-price { font-size: 14px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .log-note { font-size: 11px; color: var(--text-sub); padding: 12px 0 0; border-top: 1px dashed var(--border); margin-top: 4px; line-height: 1.5; }
+  .services-banner { background: var(--teal-light); border: 1px solid rgba(29,139,112,0.15); border-radius: 14px; padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .svc-item { display: flex; align-items: flex-start; gap: 12px; }
+  .svc-dot { width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: var(--teal); margin-top: 7px; }
+  .svc-item p { font-size: 13px; color: var(--slate); line-height: 1.5; }
+  .svc-item p strong { color: var(--navy); font-weight: 600; }
+  .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: var(--border); }
+  .tl-item { display: flex; gap: 20px; align-items: flex-start; padding: 16px 0; }
+  .tl-dot { width: 40px; min-width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; font-family: 'Playfair Display', serif; position: relative; z-index: 1; }
+  .tl-content h5 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .tl-content p { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+  .cta-section { background: var(--navy); padding: 52px 40px; text-align: center; color: var(--white); }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; margin-bottom: 12px; }
+  .cta-section p { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta-contacts { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .cta-contact-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cta-contact-item .ct-lbl { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1px; }
+  .cta-contact-item .ct-val { font-size: 16px; font-weight: 600; color: #5ECFB1; }
+  .important-box { background: #FFFBF0; border: 1px solid #E9C87A; border-left: 4px solid var(--gold); border-radius: 10px; padding: 18px 22px; margin-top: 28px; }
+  .important-box h5 { font-size: 13px; font-weight: 600; color: #7A5A10; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .important-box p, .important-box li { font-size: 12.5px; color: #6B4E10; line-height: 1.6; }
+  .important-box ul { padding-left: 16px; }
+  .important-box li { margin-bottom: 3px; }
+  .footer-note { background: var(--slate-light); padding: 20px 40px; text-align: center; font-size: 11.5px; color: var(--text-sub); border-top: 1px solid var(--border); line-height: 1.7; }
+  @media (max-width: 700px) {
+    .hero { padding: 36px 24px 36px; }
+    .hero h1 { font-size: 30px; }
+    .hero-stats { grid-template-columns: repeat(3,1fr); }
+    .base-package { grid-template-columns: 1fr; }
+    .pkg-right { border-left: none; border-top: 1px solid rgba(255,255,255,0.08); }
+    .logistics-grid { grid-template-columns: 1fr; }
+    .services-banner { grid-template-columns: 1fr; }
+    .section { padding: 36px 24px; }
+    .cta-section { padding: 40px 24px; }
+    .footer-note { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Медицинский туризм · Южная Корея</div>
+  <h1>Чекап в <span>Сунчонхяне</span><br>из Бишкека</h1>
+  <p class="hero-sub">Комплексная диагностика в одной из лучших университетских больниц Кореи — доступно и понятно</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">№1</span><span class="lbl">в регионе Кёнги</span></div>
+    <div class="hero-stat"><span class="num">50+</span><span class="lbl">лет опыта</span></div>
+    <div class="hero-stat"><span class="num">317</span><span class="lbl">пациентов из КР в 2019</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Базовая диагностика — Чекап</h2>
+  <p class="section-lead">Наиболее популярный пакет, включающий 14 видов обследований за один день (3–4 часа). Курс USD/KRW на май 2026: 1 USD = 1 500 KRW.</p>
+  <div class="base-package">
+    <div class="pkg-left">
+      <h3>Основная диагностика</h3>
+      <p>Комплексное обследование организма за один визит. Результаты — на русском языке, консультация терапевта включена.</p>
+      <div class="price-block">
+        <span class="price-lbl">Стоимость</span>
+        <div class="price-row"><span class="price-main">$527</span><span class="price-cur">/ женщина</span></div>
+        <div class="price-row" style="margin-top:4px"><span class="price-main" style="font-size:26px; color:rgba(94,207,177,0.7)">$513</span><span class="price-cur">/ мужчина</span></div>
+        <p class="price-note">790 000 ₩ / 770 000 ₩ · Консультация терапевта и результаты на русском включены</p>
+      </div>
+      <div class="gender-badges">
+        <span class="gbadge f">♀ + маммография + ПАП-тест</span>
+        <span class="gbadge m">♂ базовый</span>
+      </div>
+      <div class="visa-banner">
+        <span class="visa-icon">🛂</span>
+        <span class="visa-text">Визовая поддержка:<br><strong>$150 за один паспорт</strong></span>
+      </div>
+    </div>
+    <div class="pkg-right">
+      <h4>Что входит в пакет</h4>
+      <ul class="check-list">
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Антропометрия + InBody (состав тела)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Развёрнутый анализ крови (онкомаркеры, печень, почки, щитовидка, гепатиты A/B/C, ВИЧ, сифилис, витамин D и др.)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Анализ мочи</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>ЭКГ (сердце)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Спирометрия (лёгкие)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Рентген грудной клетки</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>УЗИ органов брюшной полости (печень, почки, желчный)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Гастроскопия с седацией</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Офтальмологическое исследование (зрение + глаукома + глазное дно)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Аудиометрия (слух)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Биологический возраст</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Исследование на атеросклероз артерий (ABI, baPWV)</li>
+        <li><span class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>ПАП-тест + маммография <span style="font-size:11px; opacity:0.6">(только жен.)</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="important-box">
+    <h5>Важно знать перед визитом</h5>
+    <ul>
+      <li>Прийти натощак к 8:00 (последний приём пищи после 22:00 накануне; при наличии колоноскопии — лёгкий ужин до 18:00)</li>
+      <li>За 2 дня отменить приём БАДов, витаминов, настоев</li>
+      <li>Снять лак и гель-лак минимум с 3 ногтей (включая большой палец) — обязательное требование для седации</li>
+      <li>Препараты от гипертонии/астмы/сердца принять утром с маленьким глотком воды; препараты от диабета — отменить</li>
+      <li>Длительность обследования: 3–4 часа; результаты на русском — в течение 14 рабочих дней электронно</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Расширенные программы</h2>
+  <p class="section-lead">Все программы включают базовую диагностику + дополнительные обследования по профилю</p>
+  <div class="programs-grid">
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#EEF2FF">🧬</div>
+      <h4>Премиум (30–40 лет)</h4>
+      <p class="prog-desc">Базовый чекап + УЗИ щитовидки + гормоны + УЗИ молочных желёз / предстательной железы + ВПЧ-тест</p>
+      <div class="prog-price"><span class="from">от</span><span class="amount">$967</span><span class="curr">&nbsp;(1 450 000 ₩)</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#EFF9F5">🫀</div>
+      <h4>Премиум (40+ лет)</h4>
+      <p class="prog-desc">Базовый + колоноскопия с седацией + КТ сердца 3D + МРТ головного мозга + УЗИ сердца + денситометрия</p>
+      <div class="prog-price"><span class="from">от</span><span class="amount">$2 513</span><span class="curr">&nbsp;(3 770 000 ₩)</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#FFF4F0">🔬</div>
+      <h4>Онко-скрининг</h4>
+      <p class="prog-desc">Базовый + колоноскопия + КТ грудной клетки + КТ брюшной полости + онкомаркеры + ВПЧ-тест</p>
+      <div class="prog-price"><span class="from">от</span><span class="amount">$1 673</span><span class="curr">&nbsp;(2 510 000 ₩)</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#FEF9ED">🏆</div>
+      <h4>VIP-премиум</h4>
+      <p class="prog-desc">Базовый + ПЭТ-КТ туловища + МРТ мозга + КТ сердца 3D + КТ брюшной полости с контрастом + весь онко-профиль</p>
+      <div class="prog-price"><span class="from">от</span><span class="amount">$3 553</span><span class="curr">&nbsp;(5 330 000 ₩)</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#F0F4FF">🧒</div>
+      <h4>Детский чекап (5–18 лет)</h4>
+      <p class="prog-desc">Анализ крови расширенный + анализ мочи + рентген грудной клетки + УЗИ брюшной полости + MAST-аллерготест (108 аллергенов)</p>
+      <div class="prog-price"><span class="amount">$367</span><span class="curr">&nbsp;(550 000 ₩)</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#F5F0FF">🧠</div>
+      <h4>Неврология / Мозг</h4>
+      <p class="prog-desc">Базовый + МРТ/МРА головного мозга + УЗИ сонных артерий</p>
+      <div class="prog-price"><span class="from">от</span><span class="amount">$1 480</span><span class="curr">&nbsp;(2 220 000 ₩)</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Популярные дополнительные обследования</h2>
+  <p class="section-lead">Можно добавить к любой программе по вашему выбору</p>
+  <div class="options-grid">
+    <div class="opt-row"><span class="opt-name">Колоноскопия с седацией</span><span class="opt-price-tag">$180</span></div>
+    <div class="opt-row"><span class="opt-name">УЗИ сердца</span><span class="opt-price-tag">$147</span></div>
+    <div class="opt-row"><span class="opt-name">КТ сердца 3D</span><span class="opt-price-tag">$233</span></div>
+    <div class="opt-row"><span class="opt-name">МРТ + МРА головного мозга</span><span class="opt-price-tag">$507</span></div>
+    <div class="opt-row"><span class="opt-name">ПЭТ-КТ (туловище)</span><span class="opt-price-tag">$633</span></div>
+    <div class="opt-row"><span class="opt-name">КТ грудной клетки</span><span class="opt-price-tag">$120</span></div>
+    <div class="opt-row"><span class="opt-name">КТ брюшной полости с контрастом</span><span class="opt-price-tag">$233</span></div>
+    <div class="opt-row"><span class="opt-name">УЗИ щитовидной железы</span><span class="opt-price-tag">$127</span></div>
+    <div class="opt-row"><span class="opt-name">УЗИ молочных желёз</span><span class="opt-price-tag">$120</span></div>
+    <div class="opt-row"><span class="opt-name">Денситометрия (кости)</span><span class="opt-price-tag">$60</span></div>
+    <div class="opt-row"><span class="opt-name">Аллерготест MAST 108 аллергенов</span><span class="opt-price-tag">$187</span></div>
+    <div class="opt-row"><span class="opt-name">ВПЧ-тест (HPV DNA)</span><span class="opt-price-tag">$113</span></div>
+    <div class="opt-row"><span class="opt-name">Генетическое тестирование HelloGene Платинум</span><span class="opt-price-tag">$800</span></div>
+    <div class="opt-row"><span class="opt-name">Эластография печени</span><span class="opt-price-tag">$87</span></div>
+    <div class="opt-row"><span class="opt-name">МРТ позвоночника (1 отдел)</span><span class="opt-price-tag">$320</span></div>
+    <div class="opt-row"><span class="opt-name">ПЭТ-КТ (болезнь Альцгеймера)</span><span class="opt-price-tag">$800</span></div>
+  </div>
+  <p style="font-size:12px; color:var(--text-sub); margin-top:16px">* Все цены в долларах США. Курс на май 2026: 1 USD = 1 500 KRW. Цены ориентировочны.</p>
+</div>
+
+<div class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Перелёт и проживание</h2>
+  <p class="section-lead">Всё, что нужно знать о поездке из Бишкека</p>
+  <div class="logistics-grid">
+    <div class="logistic-card">
+      <div class="logistic-header">
+        <p class="log-tag">✈️ Авиаперелёт</p>
+        <h4>Бишкек (FRU) → Сеул (ICN)</h4>
+      </div>
+      <div class="logistic-body">
+        <div class="log-item">
+          <div class="log-item-left"><p class="log-name">Прямой рейс (T'way Air)</p><p class="log-detail">~6–7 ч · ср, вс · туда-обратно</p></div>
+          <span class="log-item-price">от $450</span>
+        </div>
+        <div class="log-item">
+          <div class="log-item-left"><p class="log-name">С пересадкой (Uzbekistan Airways и др.)</p><p class="log-detail">через Ташкент / Алматы · 10–14 ч</p></div>
+          <span class="log-item-price">от $370</span>
+        </div>
+        <div class="log-item">
+          <div class="log-item-left"><p class="log-name">Средняя стоимость (туда-обратно)</p><p class="log-detail">по данным систем онлайн-бронирования, май 2026</p></div>
+          <span class="log-item-price" style="color:#DC2626">$900–1 000</span>
+        </div>
+        <p class="log-note">📌 Аэропорт прибытия: Инчхон (ICN). Из аэропорта до Пучона — около 1 часа. Больница организует бесплатный трансфер с переводчиком.</p>
+      </div>
+    </div>
+    <div class="logistic-card">
+      <div class="logistic-header">
+        <p class="log-tag">🏨 Проживание в г. Пучон</p>
+        <h4>Гостиницы вблизи МЦ Сунчонхян</h4>
+      </div>
+      <div class="logistic-body">
+        <div class="log-item">
+          <div class="log-item-left"><p class="log-name">Гостевые дома / гестхаусы</p><p class="log-detail">квартирный тип · рядом с больницей</p></div>
+          <span class="log-item-price">$25–45/ночь</span>
+        </div>
+        <div class="log-item">
+          <div class="log-item-left"><p class="log-name">Отели 3★ (Kobos, Hotel SR)</p><p class="log-detail">в шаговой доступности</p></div>
+          <span class="log-item-price">$45–80/ночь</span>
+        </div>
+        <div class="log-item">
+          <div class="log-item-left"><p class="log-name">Отели 4★ (Polaris, Koryo)</p><p class="log-detail">повышенный комфорт</p></div>
+          <span class="log-item-price">$80–130/ночь</span>
+        </div>
+        <p class="log-note">📌 Больница сотрудничает с партнёрскими гостиницами и предоставляет скидки. Бронирование через международный отдел.</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:24px; background:var(--white); border:1px solid var(--border); border-radius:14px; padding:24px 28px;">
+    <p style="font-size:13px; font-weight:600; color:var(--navy); margin-bottom:16px">Ориентировочная стоимость поездки (базовый чекап, 4 дня, 1 человек)</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px;">
+      <div style="text-align:center; padding:16px; background:var(--slate-light); border-radius:10px; border:1px solid var(--border);">
+        <p style="font-size:11px; color:var(--text-sub); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px">Перелёт (туда-обратно)</p>
+        <p style="font-size:20px; font-weight:600; color:var(--navy); font-family:'Playfair Display',serif">$900–1 000</p>
+      </div>
+      <div style="text-align:center; padding:16px; background:var(--slate-light); border-radius:10px; border:1px solid var(--border);">
+        <p style="font-size:11px; color:var(--text-sub); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px">Базовый чекап</p>
+        <p style="font-size:20px; font-weight:600; color:var(--navy); font-family:'Playfair Display',serif">$513–527</p>
+      </div>
+      <div style="text-align:center; padding:16px; background:var(--slate-light); border-radius:10px; border:1px solid var(--border);">
+        <p style="font-size:11px; color:var(--text-sub); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px">Проживание 3 ночи</p>
+        <p style="font-size:20px; font-weight:600; color:var(--navy); font-family:'Playfair Display',serif">$75–240</p>
+      </div>
+      <div style="text-align:center; padding:16px; background:var(--slate-light); border-radius:10px; border:1px solid var(--border);">
+        <p style="font-size:11px; color:var(--text-sub); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px">Визовая поддержка</p>
+        <p style="font-size:20px; font-weight:600; color:var(--gold); font-family:'Playfair Display',serif">$150</p>
+      </div>
+      <div style="text-align:center; padding:16px; background:var(--teal-light); border-radius:10px; border:1px solid rgba(29,139,112,0.2);">
+        <p style="font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; font-weight:600">Итого ~</p>
+        <p style="font-size:20px; font-weight:600; color:var(--navy); font-family:'Playfair Display',serif">$1 638–1 917</p>
+      </div>
+    </div>
+    <p style="font-size:11.5px; color:var(--text-sub); margin-top:14px">* Расчёт ориентировочный. Не включает питание (~$20–30/день) и транспорт внутри города. Стоимость авиабилетов зависит от даты и сезона.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Что предоставляет больница бесплатно</h2>
+  <p class="section-lead">Международный отдел МЦ Сунчонхян работает с 2009 года специально для пациентов из России, Казахстана, Кыргызстана и других стран СНГ</p>
+  <div class="services-banner">
+    <div class="svc-item"><div class="svc-dot"></div><p><strong>Бесплатный трансфер</strong> аэропорт → гостиница → больница → аэропорт (с переводчиком при прибытии)</p></div>
+    <div class="svc-item"><div class="svc-dot"></div><p><strong>Устный медицинский перевод</strong> на всех этапах пребывания в клинике</p></div>
+    <div class="svc-item"><div class="svc-dot"></div><p><strong>Результаты диагностики</strong> на русском языке · CD-диск с изображениями</p></div>
+    <div class="svc-item"><div class="svc-dot"></div><p><strong>Бронирование гостиниц</strong> по партнёрским ценам со скидкой</p></div>
+    <div class="svc-item"><div class="svc-dot"></div><p><strong>Бесплатный Wi-Fi</strong> в гостевых квартирах и номерах партнёрских отелей</p></div>
+    <div class="svc-item"><div class="svc-dot"></div><p><strong>Сезонные экскурсии</strong> по Сеулу и провинции Кёнги для пациентов</p></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Дополнительные процедуры (по желанию)</h2>
+  <p class="section-lead">Можно пройти до или после чекапа — по назначению врача</p>
+  <div class="programs-grid">
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#FDF0FA">💉</div>
+      <h4>Капельницы здоровья и красоты</h4>
+      <p class="prog-desc">«Энергия», «Иммунитет», «АнтиЭйдж», «Похудение», «Здоровая кожа», «Красивая кожа» — только после консультации врача</p>
+      <div class="prog-price"><span class="from">от</span><span class="amount">~$100</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#F0FAF5">⚡</div>
+      <h4>CGP-инъекция стволовых клеток</h4>
+      <p class="prog-desc">Антивозрастная терапия с активированными CD34+ клетками пациента. Укрепление иммунитета, омоложение тканей</p>
+      <div class="prog-price"><span class="amount">$880</span><span class="curr">&nbsp;(1 320 000 ₩)</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#FFF8F0">✨</div>
+      <h4>Лазерная терапия</h4>
+      <p class="prog-desc">UltraClear, 10 THERMA (RF-лифтинг), 10 THERA (HIFU), ADVATx (сосудистый), Lumenis UltraPulse, PicoCare, Melastar</p>
+      <div class="prog-price"><span class="from">по назначению врача</span></div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon" style="background:#EEF5FF">💊</div>
+      <h4>Вигови (Wegovy) — семаглутид</h4>
+      <p class="prog-desc">Инъекции для снижения веса, 1 раз в неделю. Начальная доза 0,25 мг с постепенным повышением до 2,4 мг</p>
+      <div class="prog-price"><span class="from">только по рецепту врача</span></div>
+    </div>
+  </div>
+  <div class="important-box" style="background:#FFF0F0; border-color:#F09595; border-left-color:#E24B4A;">
+    <h5 style="color:#7A1010">Обратите внимание</h5>
+    <p style="color:#6B1010">Если вы принимаете Вигови или аналогичные препараты для похудения — гастроскопия не проводится. Препарат необходимо отменить за 1 месяц до обследования. Гастроскопия и колоноскопия с седацией не проводятся пациентам весом 100+ кг и старше 75 лет в рамках чекапа.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Как записаться — 4 простых шага</h2>
+  <p class="section-lead">От первого обращения до получения результатов</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot">1</div><div class="tl-content"><h5>Выбор программы и даты</h5><p>Свяжитесь с координатором, выберите пакет и удобную дату. Вы получите подробную инструкцию по подготовке.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">2</div><div class="tl-content"><h5>Перелёт и встреча</h5><p>Прилетаете в Инчхон — вас встречает переводчик-координатор и везёт в гостиницу. Бесплатно.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">3</div><div class="tl-content"><h5>День обследования</h5><p>Приходите в 8:00 натощак. За 3–4 часа проходите всю программу. После — бесплатная консультация терапевта по результатам.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">4</div><div class="tl-content"><h5>Получение результатов</h5><p>CD-диск с данными получаете сразу. Полный отчёт на русском языке — электронно в течение 14 рабочих дней.</p></div></div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2>Готовы позаботиться о своём здоровье?</h2>
+  <p>Свяжитесь с нашим координатором — мы поможем выбрать программу, забронировать перелёт и проживание</p>
+  <div class="cta-contacts">
+    <div class="cta-contact-item">
+      <span class="ct-lbl">WhatsApp / Telegram</span>
+      <span class="ct-val">+996 506 806 001</span>
+    </div>
+    <div class="cta-contact-item">
+      <span class="ct-lbl">E-mail</span>
+      <span class="ct-val">info@tazaasman.kg</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">
+  Все цены указаны в долларах США. Курс USD/KRW на май 2026: 1 USD = 1 500 KRW. Стоимость может измениться. Информация актуальна на май 2026 г.
+</div>
+
+</body>
+</html>
